@@ -1,0 +1,144 @@
+{
+ "budget": {
+  "demo_bytes": {
+   "3.10": 12509,
+   "3.12": 12509,
+   "3.13": 12509
+  },
+  "demo_seconds": {
+   "3.10": 0.0051,
+   "3.12": 0.0042,
+   "3.13": 0.0047
+  },
+  "largest_bytes": {
+   "3.10": 327365,
+   "3.12": 327365,
+   "3.13": 327365
+  },
+  "largest_bytes_per_arrow": {
+   "3.10": 344.5947,
+   "3.12": 344.5947,
+   "3.13": 344.5947
+  },
+  "largest_seconds": {
+   "3.10": 0.0722,
+   "3.12": 0.0508,
+   "3.13": 0.0681
+  },
+  "layout_seconds": {
+   "3.10": 0.0284,
+   "3.12": 0.0198,
+   "3.13": 0.0314
+  },
+  "memory_bytes": {
+   "3.10": 30228480,
+   "3.12": 31965184,
+   "3.13": 32653312
+  },
+  "package_bytes": {
+   "3.10": 53107,
+   "3.12": 56237,
+   "3.13": 56127
+  },
+  "package_seconds": {
+   "3.10": 0.0948,
+   "3.12": 0.0966,
+   "3.13": 0.1254
+  },
+  "toy_seconds": {
+   "3.10": 0.0041,
+   "3.12": 0.0035,
+   "3.13": 0.004
+  }
+ },
+ "cross_rows": [
+  [
+   "standard library 3.11",
+   "3.10, 3.12 and 3.13",
+   28,
+   397,
+   363,
+   563,
+   0
+  ],
+  [
+   "standard library 3.14",
+   "3.10",
+   33,
+   406,
+   360,
+   470,
+   0
+  ],
+  [
+   "standard library 3.14",
+   "3.12 and 3.13",
+   33,
+   406,
+   361,
+   473,
+   0
+  ],
+  [
+   "first private tree",
+   "3.10, 3.12 and 3.13",
+   1,
+   58,
+   46,
+   103,
+   0
+  ],
+  [
+   "second private tree",
+   "3.10, 3.12 and 3.13",
+   1,
+   190,
+   181,
+   623,
+   0
+  ]
+ ],
+ "faults": {
+  "caught": 403,
+  "equivalent": 12,
+  "python": [
+   "3.10",
+   "3.12",
+   "3.13"
+  ],
+  "total": 415
+ },
+ "fonts": {
+  "advance_px_per_character": {
+   "Courier New": 7.801,
+   "Menlo": 7.827,
+   "Monaco": 7.801,
+   "monospace": 7.827
+  },
+  "drawn_px_per_character": 8,
+  "size_px": 13,
+  "text_of_40_characters_with_textLength": {
+   "box_px": 320,
+   "natural_px": 313.07
+  },
+  "viewer": "Chromium 156 on macOS"
+ },
+ "largest": {
+  "height": 2624,
+  "width": 1496
+ },
+ "package": {
+  "3.10": {
+   "arrows": 93,
+   "boxes": 29
+  },
+  "3.12": {
+   "arrows": 100,
+   "boxes": 31
+  },
+  "3.13": {
+   "arrows": 101,
+   "boxes": 31
+  }
+ }
+}

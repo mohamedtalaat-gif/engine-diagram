@@ -1,0 +1,8 @@
+id,name,score,note
+1,alpha,0.8734,"first, quoted"
+2,beta,0.5,
+3,gamma,1e-3,
+4,beta,12,dup name
+5,delta,0.125,
+6,eps,0.135,
+7,zeta,2.675,

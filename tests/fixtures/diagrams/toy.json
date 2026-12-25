@@ -1,0 +1,268 @@
+{
+ "analysis": {
+  "exclude": [],
+  "max_bytes": 5000000,
+  "source_roots": [
+   "."
+  ]
+ },
+ "arrows": [
+  {
+   "claim": {
+    "from": "run.py",
+    "kind": "module",
+    "to": "toy/scoring.py",
+    "type": "imports"
+   },
+   "from": "b-main",
+   "id": "a1",
+   "to": "b-engine"
+  },
+  {
+   "claim": {
+    "from": "run.py",
+    "kind": "module",
+    "to": "toy/validate.py",
+    "type": "imports"
+   },
+   "from": "b-main",
+   "id": "a2",
+   "to": "b-validator"
+  },
+  {
+   "claim": {
+    "from": "run.py",
+    "kind": "module",
+    "to": "toy/report.py",
+    "type": "imports"
+   },
+   "from": "b-main",
+   "id": "a3",
+   "to": "b-render"
+  },
+  {
+   "claim": {
+    "from": "toy/scoring.py",
+    "kind": "module",
+    "to": "toy/descriptors.py",
+    "type": "imports"
+   },
+   "from": "b-engine",
+   "id": "a4",
+   "to": "b-desc"
+  },
+  {
+   "claim": {
+    "from": "toy/scoring.py",
+    "kind": "module",
+    "to": "toy/util.py",
+    "type": "imports"
+   },
+   "from": "b-engine",
+   "id": "a5",
+   "to": "b-clamp"
+  },
+  {
+   "claim": {
+    "from": "toy/scoring.py",
+    "kind": "conditional",
+    "to": "toy/validate.py",
+    "type": "imports"
+   },
+   "from": "b-engine",
+   "id": "a6",
+   "to": "b-validator"
+  },
+  {
+   "claim": {
+    "from": "toy/scoring.py",
+    "kind": "type-only",
+    "to": "toy/report.py",
+    "type": "imports"
+   },
+   "from": "b-engine",
+   "id": "a7",
+   "to": "b-render"
+  },
+  {
+   "claim": {
+    "from": "toy/descriptors.py",
+    "kind": "module",
+    "to": "toy/util.py",
+    "type": "imports"
+   },
+   "from": "b-desc",
+   "id": "a8",
+   "to": "b-clamp"
+  },
+  {
+   "claim": {
+    "from": "toy/report.py",
+    "kind": "module",
+    "to": "toy/util.py",
+    "type": "imports"
+   },
+   "from": "b-render",
+   "id": "a9",
+   "to": "b-clamp"
+  },
+  {
+   "claim": {
+    "caller": "main",
+    "file": "run.py",
+    "to": {
+     "file": "toy/scoring.py",
+     "qualname": "ScoringEngine"
+    },
+    "type": "calls"
+   },
+   "from": "b-main",
+   "id": "c1",
+   "to": "b-engine"
+  },
+  {
+   "claim": {
+    "caller": "main",
+    "file": "run.py",
+    "to": {
+     "file": "toy/validate.py",
+     "qualname": "Validator"
+    },
+    "type": "calls"
+   },
+   "from": "b-main",
+   "id": "c2",
+   "to": "b-validator"
+  }
+ ],
+ "boxes": [
+  {
+   "claim": {
+    "file": "run.py",
+    "kind": "function",
+    "lines": [
+     9,
+     18
+    ],
+    "qualname": "main",
+    "range_sha256": "4bcdb5fc641416157b6f0674eb906c9be9f5f53fcf6bb266edb7c361475662ee",
+    "type": "defines"
+   },
+   "id": "b-main",
+   "label": "main",
+   "layer": "l-entry"
+  },
+  {
+   "claim": {
+    "file": "toy/scoring.py",
+    "kind": "class",
+    "lines": [
+     16,
+     29
+    ],
+    "qualname": "ScoringEngine",
+    "range_sha256": "f3e7eefd28d462d056d69f3eb8ffb733330d40b98d50e61c4534547bdc7569f8",
+    "type": "defines"
+   },
+   "id": "b-engine",
+   "label": "ScoringEngine",
+   "layer": "l-engine"
+  },
+  {
+   "claim": {
+    "file": "toy/validate.py",
+    "kind": "class",
+    "lines": [
+     7,
+     11
+    ],
+    "qualname": "Validator",
+    "range_sha256": "471ad0c53b9fa9661288dafdc9529b9087bcc4b6e3e5438f75b9be677f2f463f",
+    "type": "defines"
+   },
+   "id": "b-validator",
+   "label": "Validator",
+   "layer": "l-parts"
+  },
+  {
+   "claim": {
+    "file": "toy/descriptors.py",
+    "kind": "class",
+    "lines": [
+     5,
+     17
+    ],
+    "qualname": "DescriptorEngine",
+    "range_sha256": "324495cdf2b084e17203c9fe1d95a181900a8352dafa2b5025308db6416280de",
+    "type": "defines"
+   },
+   "id": "b-desc",
+   "label": "DescriptorEngine",
+   "layer": "l-parts"
+  },
+  {
+   "claim": {
+    "file": "toy/report.py",
+    "kind": "function",
+    "lines": [
+     14,
+     16
+    ],
+    "qualname": "render",
+    "range_sha256": "847ca2f368ede9e3ace0672231c18819355af3e2a1a847bb37daf4be51938fa2",
+    "type": "defines"
+   },
+   "id": "b-render",
+   "label": "render",
+   "layer": "l-parts"
+  },
+  {
+   "claim": {
+    "file": "toy/util.py",
+    "kind": "function",
+    "lines": [
+     4,
+     5
+    ],
+    "qualname": "clamp",
+    "range_sha256": "f332034344a220221f56fcf9ae673e83056a8ffe151782ce86d66dd8a7dea36d",
+    "type": "defines"
+   },
+   "id": "b-clamp",
+   "label": "clamp",
+   "layer": "l-parts"
+  }
+ ],
+ "figures": [
+  {
+   "claim": {
+    "compare": "number",
+    "expected": "0.8734",
+    "file": "data/summary.json",
+    "pointer": "/model/auc",
+    "type": "value"
+   },
+   "id": "f-auc",
+   "label": "AUC of the run"
+  }
+ ],
+ "format": "engine-diagram/1",
+ "layers": [
+  {
+   "id": "l-entry",
+   "title": "Entry"
+  },
+  {
+   "id": "l-engine",
+   "title": "Engine"
+  },
+  {
+   "id": "l-parts",
+   "title": "Parts"
+  }
+ ],
+ "repository": {
+  "input_sha256": "330ffaf1b59942d3cc8e2be8b0fa418a42b73eb841711c308a5824cf44fd6b63"
+ },
+ "title": "How the toy scorer is put together"
+}

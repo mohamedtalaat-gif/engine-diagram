@@ -1,0 +1,161 @@
+{
+ "analysis": {
+  "exclude": [],
+  "max_bytes": 5000000,
+  "source_roots": [
+   "."
+  ]
+ },
+ "arrows": [
+  {
+   "claim": {
+    "from": "odd/dynamic.py",
+    "kind": "module",
+    "to": "odd/good.py",
+    "type": "imports"
+   },
+   "from": "b-dynamic",
+   "id": "a-dynamic-fine",
+   "to": "b-fine"
+  },
+  {
+   "claim": {
+    "caller": "dynamic",
+    "file": "odd/dynamic.py",
+    "to": {
+     "file": "odd/dynamic.py",
+     "qualname": "target"
+    },
+    "type": "calls"
+   },
+   "from": "b-dynamic",
+   "id": "c-open",
+   "to": "b-target"
+  }
+ ],
+ "boxes": [
+  {
+   "claim": {
+    "file": "odd/good.py",
+    "kind": "function",
+    "lines": [
+     4,
+     5
+    ],
+    "qualname": "fine",
+    "range_sha256": "1705c6d10893f023cc2124b7944138b1e905d84d3d63ca0cf885a514bc0529e0",
+    "type": "defines"
+   },
+   "id": "b-fine",
+   "label": "fine",
+   "layer": "l-one"
+  },
+  {
+   "claim": {
+    "file": "odd/twice.py",
+    "kind": "class",
+    "lines": [
+     4,
+     5
+    ],
+    "qualname": "Twice",
+    "range_sha256": "2814651f79efd3c5217a99145fe4ae2e3d8a9c2a37e159f0ae465c34fb5ebb9d",
+    "type": "defines"
+   },
+   "id": "b-twice",
+   "label": "Twice",
+   "layer": "l-one"
+  },
+  {
+   "claim": {
+    "file": "odd/dynamic.py",
+    "kind": "function",
+    "lines": [
+     9,
+     10
+    ],
+    "qualname": "dynamic",
+    "range_sha256": "0f3ec90a499e39d84ca0faa866a89239fdac0dd6ef28c87e4dc4335853dc401c",
+    "type": "defines"
+   },
+   "id": "b-dynamic",
+   "label": "dynamic",
+   "layer": "l-one"
+  },
+  {
+   "claim": {
+    "equals": 5,
+    "of": "files",
+    "type": "count",
+    "where": {
+     "path_prefix": [
+      "odd/"
+     ]
+    }
+   },
+   "id": "b-odd",
+   "label": "odd",
+   "layer": "l-two"
+  },
+  {
+   "claim": {
+    "file": "odd/dynamic.py",
+    "kind": "function",
+    "lines": [
+     5,
+     6
+    ],
+    "qualname": "target",
+    "range_sha256": "b23730cf435fcd36e74b9ad88b7853ae63299520435473243e98904046a37d81",
+    "type": "defines"
+   },
+   "id": "b-target",
+   "label": "target",
+   "layer": "l-two"
+  }
+ ],
+ "figures": [
+  {
+   "box": "b-odd",
+   "claim": {
+    "equals": 6,
+    "of": "functions",
+    "type": "count",
+    "where": {
+     "path_prefix": [
+      "odd/"
+     ]
+    }
+   },
+   "id": "f-odd",
+   "label": "functions"
+  },
+  {
+   "claim": {
+    "column": "a",
+    "compare": "text",
+    "expected": "1",
+    "file": "data/table.xlsx",
+    "row": 1,
+    "type": "value"
+   },
+   "id": "f-xlsx",
+   "label": "rows in the table"
+  }
+ ],
+ "format": "engine-diagram/1",
+ "layers": [
+  {
+   "id": "l-one",
+   "title": "One"
+  },
+  {
+   "id": "l-two",
+   "title": "Two"
+  }
+ ],
+ "repository": {
+  "input_sha256": "176287d1a8cc784aa0849dcdb63d63ad6509272a513443b4011a1bcf2b1f8cbd"
+ },
+ "title": "A project that is only partly read"
+}

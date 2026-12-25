@@ -1,0 +1,1 @@
+{"model": {"auc": 0.8734, "n": 140, "name": "toy"}, "folds": [0.81, 0.79, 0.9], "flag": true, "nothing": null, "a/b": {"m~n": 7}}

@@ -1,0 +1,41 @@
+name: test
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: install claims-ledger (and code-facts with it) at the versions that the definitions were written against
+        run: python -m pip install "claims-ledger @ git+https://github.com/mohamedtalaat-gif/claims-ledger@1.0.1"
+      - name: tests, with the count of declared against run
+        run: python scripts/check_test_count.py tests --min 491
+      - name: build the wheel and use it in a clean environment
+        run: |
+          python -m pip install build
+          python -m build --wheel --outdir dist
+          python -m venv "$RUNNER_TEMP/clean"
+          "$RUNNER_TEMP/clean/bin/pip" install dist/*.whl
+          cd "$RUNNER_TEMP"
+          "$RUNNER_TEMP/clean/bin/engine-diagram" --version
+          status=0
+          "$RUNNER_TEMP/clean/bin/engine-diagram" build "$GITHUB_WORKSPACE/tests/fixtures/diagrams/demo.json" --root "$GITHUB_WORKSPACE/tests/fixtures/repo_demo" --out demo.svg --json > result.json || status=$?
+          test "$status" = 0
+          python -c "import json; r = json.load(open('result.json')); s = r['summary']; assert r['verdict'] == 'verified' and (s['verified'], s['false'], s['not_checked']) == (27, 0, 0), s"
+          cmp demo.svg "$GITHUB_WORKSPACE/tests/fixtures/golden/demo.auto.svg"
+          status=0
+          "$RUNNER_TEMP/clean/bin/engine-diagram" build "$GITHUB_WORKSPACE/tests/fixtures/diagrams/toy-false.json" --root "$GITHUB_WORKSPACE/tests/fixtures/repo" --out false.svg > /dev/null 2>&1 || status=$?
+          test "$status" = 3
+          test ! -e false.svg
+          status=0
+          "$RUNNER_TEMP/clean/bin/engine-diagram" build "$GITHUB_WORKSPACE/does-not-exist.json" --root "$GITHUB_WORKSPACE/tests/fixtures/repo" --out nowhere.svg > /dev/null 2>&1 || status=$?
+          test "$status" = 2

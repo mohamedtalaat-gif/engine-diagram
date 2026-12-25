@@ -1,0 +1,21 @@
+{
+  "command": "python run.py data/in.csv --out data/scores.csv",
+  "format": "run-manifest/1",
+  "inputs": [
+    {
+      "path": "data/in.csv",
+      "sha256": "1f9be53809b22ab29f19a48e6266219a287052d2e554b4cc19d2c2e3d1b25b80"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "data/scores.csv",
+      "sha256": "638744368d9b65d79b9d2264f08834515cc49da2657127626bc9b95bfcfede11"
+    },
+    {
+      "path": "data/summary.json",
+      "sha256": "e5047d6a220e08c37022c657d15d42d91a1febab723df4af88258ed743714d7f"
+    }
+  ],
+  "revision": null
+}

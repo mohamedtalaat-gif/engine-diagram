@@ -1,0 +1,396 @@
+{
+ "analysis": {
+  "exclude": [],
+  "max_bytes": 5000000,
+  "source_roots": [
+   "."
+  ]
+ },
+ "arrows": [
+  {
+   "claim": {
+    "from": "demo/cli.py",
+    "kind": "module",
+    "to": "demo/pipeline/runner.py",
+    "type": "imports"
+   },
+   "from": "b-main",
+   "id": "a-main-flow",
+   "to": "b-pipeline"
+  },
+  {
+   "claim": {
+    "from": "demo/api.py",
+    "kind": "module",
+    "to": "demo/pipeline/runner.py",
+    "type": "imports"
+   },
+   "from": "b-service",
+   "id": "a-service-flow",
+   "to": "b-pipeline"
+  },
+  {
+   "claim": {
+    "from": "demo/api.py",
+    "kind": "module",
+    "to": "demo/schema.py",
+    "type": "imports"
+   },
+   "from": "b-service",
+   "id": "a-service-validate",
+   "to": "b-validate"
+  },
+  {
+   "claim": {
+    "from": "demo/pipeline/runner.py",
+    "kind": "module",
+    "to": "demo/features/build.py",
+    "type": "imports"
+   },
+   "from": "b-pipeline",
+   "id": "a-flow-features",
+   "to": "b-features"
+  },
+  {
+   "claim": {
+    "from": "demo/pipeline/runner.py",
+    "kind": "module",
+    "to": "demo/scoring/model.py",
+    "type": "imports"
+   },
+   "from": "b-pipeline",
+   "id": "a-flow-scoring",
+   "to": "b-scoring"
+  },
+  {
+   "claim": {
+    "from": "demo/pipeline/runner.py",
+    "kind": "module",
+    "to": "demo/store/files.py",
+    "type": "imports"
+   },
+   "from": "b-pipeline",
+   "id": "a-flow-store",
+   "to": "b-store"
+  },
+  {
+   "claim": {
+    "from": "demo/features/build.py",
+    "kind": "module",
+    "to": "demo/util/maths.py",
+    "type": "imports"
+   },
+   "from": "b-features",
+   "id": "a-features-util",
+   "to": "b-util"
+  },
+  {
+   "claim": {
+    "from": "demo/scoring/model.py",
+    "kind": "module",
+    "to": "demo/util/maths.py",
+    "type": "imports"
+   },
+   "from": "b-scoring",
+   "id": "a-scoring-util",
+   "to": "b-util"
+  },
+  {
+   "claim": {
+    "from": "demo/store/files.py",
+    "kind": "module",
+    "to": "demo/util/text.py",
+    "type": "imports"
+   },
+   "from": "b-store",
+   "id": "a-store-util",
+   "to": "b-util"
+  },
+  {
+   "claim": {
+    "from": "demo/scoring/model.py",
+    "kind": "deferred",
+    "to": "demo/store/files.py",
+    "type": "imports"
+   },
+   "from": "b-scoring",
+   "id": "a-scoring-store",
+   "to": "b-store"
+  },
+  {
+   "claim": {
+    "from": "demo/scoring/model.py",
+    "kind": "type-only",
+    "to": "demo/pipeline/stages.py",
+    "type": "imports"
+   },
+   "from": "b-scoring",
+   "id": "a-scoring-flow",
+   "to": "b-pipeline"
+  },
+  {
+   "claim": {
+    "caller": "main",
+    "file": "demo/cli.py",
+    "to": {
+     "file": "demo/pipeline/runner.py",
+     "qualname": "run_pipeline"
+    },
+    "type": "calls"
+   },
+   "from": "b-main",
+   "id": "c-main-flow",
+   "to": "b-pipeline"
+  },
+  {
+   "claim": {
+    "caller": "Service.handle",
+    "file": "demo/api.py",
+    "to": {
+     "file": "demo/pipeline/runner.py",
+     "qualname": "run_pipeline"
+    },
+    "type": "calls"
+   },
+   "from": "b-service",
+   "id": "c-service-flow",
+   "to": "b-pipeline"
+  }
+ ],
+ "boxes": [
+  {
+   "claim": {
+    "file": "demo/cli.py",
+    "kind": "function",
+    "lines": [
+     7,
+     9
+    ],
+    "qualname": "main",
+    "range_sha256": "fd0364715f20887a15758ce4a2b5f1df1aae2781af01e68978c749cb3332c7f6",
+    "type": "defines"
+   },
+   "id": "b-main",
+   "label": "main",
+   "layer": "l-ui"
+  },
+  {
+   "claim": {
+    "file": "demo/api.py",
+    "kind": "class",
+    "lines": [
+     6,
+     9
+    ],
+    "qualname": "Service",
+    "range_sha256": "fe0eaf7cb68d412b0be78e2fd614d58cb07d2ab02c98d9dcf711231b7bd98408",
+    "type": "defines"
+   },
+   "id": "b-service",
+   "label": "Service",
+   "layer": "l-ui"
+  },
+  {
+   "claim": {
+    "equals": 3,
+    "of": "files",
+    "type": "count",
+    "where": {
+     "path_prefix": [
+      "demo/pipeline/"
+     ]
+    }
+   },
+   "id": "b-pipeline",
+   "label": "pipeline",
+   "layer": "l-flow"
+  },
+  {
+   "claim": {
+    "equals": 3,
+    "of": "files",
+    "type": "count",
+    "where": {
+     "path_prefix": [
+      "demo/features/"
+     ]
+    }
+   },
+   "id": "b-features",
+   "label": "features",
+   "layer": "l-models"
+  },
+  {
+   "claim": {
+    "equals": 3,
+    "of": "files",
+    "type": "count",
+    "where": {
+     "path_prefix": [
+      "demo/scoring/"
+     ]
+    }
+   },
+   "id": "b-scoring",
+   "label": "scoring",
+   "layer": "l-models"
+  },
+  {
+   "claim": {
+    "equals": 2,
+    "of": "files",
+    "type": "count",
+    "where": {
+     "path_prefix": [
+      "demo/store/"
+     ]
+    }
+   },
+   "id": "b-store",
+   "label": "store",
+   "layer": "l-base"
+  },
+  {
+   "claim": {
+    "equals": 3,
+    "of": "files",
+    "type": "count",
+    "where": {
+     "path_prefix": [
+      "demo/util/"
+     ]
+    }
+   },
+   "id": "b-util",
+   "label": "util",
+   "layer": "l-base"
+  },
+  {
+   "claim": {
+    "file": "demo/schema.py",
+    "kind": "function",
+    "lines": [
+     4,
+     7
+    ],
+    "qualname": "validate",
+    "range_sha256": "83249d8d876453a2eaebd29ab9748f88aa96c4690df0b34a99bc61dabc1b0f05",
+    "type": "defines"
+   },
+   "id": "b-validate",
+   "label": "validate",
+   "layer": "l-base"
+  }
+ ],
+ "figures": [
+  {
+   "box": "b-pipeline",
+   "claim": {
+    "equals": 2,
+    "of": "functions",
+    "type": "count",
+    "where": {
+     "path_prefix": [
+      "demo/pipeline/"
+     ]
+    }
+   },
+   "id": "f-flow",
+   "label": "functions"
+  },
+  {
+   "box": "b-features",
+   "claim": {
+    "equals": 3,
+    "of": "functions",
+    "type": "count",
+    "where": {
+     "path_prefix": [
+      "demo/features/"
+     ]
+    }
+   },
+   "id": "f-features",
+   "label": "functions"
+  },
+  {
+   "box": "b-scoring",
+   "claim": {
+    "equals": 3,
+    "of": "functions",
+    "type": "count",
+    "where": {
+     "path_prefix": [
+      "demo/scoring/"
+     ]
+    }
+   },
+   "id": "f-scoring",
+   "label": "functions"
+  },
+  {
+   "box": "b-store",
+   "claim": {
+    "equals": 2,
+    "of": "functions",
+    "type": "count",
+    "where": {
+     "path_prefix": [
+      "demo/store/"
+     ]
+    }
+   },
+   "id": "f-store",
+   "label": "functions"
+  },
+  {
+   "box": "b-util",
+   "claim": {
+    "equals": 3,
+    "of": "functions",
+    "type": "count",
+    "where": {
+     "path_prefix": [
+      "demo/util/"
+     ]
+    }
+   },
+   "id": "f-util",
+   "label": "functions"
+  },
+  {
+   "claim": {
+    "compare": "number",
+    "expected": "0.62",
+    "file": "data/summary.json",
+    "pointer": "/mean_score",
+    "type": "value"
+   },
+   "id": "f-mean",
+   "label": "mean score of the stored rows"
+  }
+ ],
+ "format": "engine-diagram/1",
+ "layers": [
+  {
+   "id": "l-ui",
+   "title": "Interface"
+  },
+  {
+   "id": "l-flow",
+   "title": "Pipeline"
+  },
+  {
+   "id": "l-models",
+   "title": "Models"
+  },
+  {
+   "id": "l-base",
+   "title": "Foundations"
+  }
+ ],
+ "repository": {
+  "input_sha256": "bc18dabae6e8c8b04119887fa72196b43f32da4418712c656c24c94b6c1ef047"
+ },
+ "title": "How the demo service works"
+}

@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "engine-diagram"
+version = "1.0.0"
+description = "Draws a diagram of a Python project as one SVG file, light and dark, with no script. Every box, arrow and figure is a claim that has been checked against the code, and nothing is drawn when a claim is false."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Muhammad Talaat" }]
+keywords = ["diagram", "svg", "architecture", "static-analysis", "ast", "provenance", "reproducibility", "documentation"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Topic :: Software Development :: Documentation",
+]
+dependencies = [
+  "claims-ledger @ git+https://github.com/mohamedtalaat-gif/claims-ledger@1.0.1",
+]
+
+[project.scripts]
+engine-diagram = "engine_diagram.cli:main"
+
+[tool.setuptools]
+packages = ["engine_diagram"]
